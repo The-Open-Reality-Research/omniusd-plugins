@@ -1,0 +1,14 @@
+{
+  "name": "theomniusd",
+  "version": "2.0.1",
+  "description": "Describe the 3D model you need, compare options, and explore interactive previews. Ask your assistant to download a model and convert it locally to GLB, FBX, OBJ, or another format.",
+  "author": {
+    "name": "TheOpenReality"
+  },
+  "mcpServers": {
+    "theomniusd": {
+      "type": "http",
+      "url": "https://omniusd.theopenreality.com/mcp"
+    }
+  }
+}

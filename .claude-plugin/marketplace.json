@@ -1,0 +1,15 @@
+{
+  "name": "theopenreality",
+  "owner": {
+    "name": "TheOpenReality"
+  },
+  "metadata": {
+    "description": "OpenUSD tools from TheOpenReality."
+  },
+  "plugins": [
+    {
+      "name": "theomniusd",
+      "source": "./plugins/theomniusd"
+    }
+  ]
+}
