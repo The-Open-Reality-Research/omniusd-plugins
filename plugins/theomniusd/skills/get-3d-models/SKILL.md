@@ -5,7 +5,7 @@ description: Find, compare, preview, and download existing 3D models and scene p
 
 ## Identify the model and output format
 
-Use the plugin's remote tools to search TheOmniUSD 100k. Reply in the user's language. Each package contains OpenUSD source files, typically with a `.usdc` entry point. Other formats require local conversion. If the user asks for a wooden chair with armrests in GLB format, search for `带扶手的木椅` and keep GLB as the requested output format. Do not describe a convertible model as a native GLB asset.
+Search TheOmniUSD 100k using its MCP tools. Reply in the user's language. Each package contains OpenUSD source files, typically with a `.usdc` entry point. Other formats require local conversion. If the user asks for a wooden chair with armrests in GLB format, search for `带扶手的木椅` and keep GLB as the requested output format. Do not describe a convertible model as a native GLB asset.
 
 - For browsing and comparisons, show matches with `preview_asset`. If the user requests a different format, explain the conversion and any limitations relevant to their intended use. Specifying a format, selecting a model, or asking for a link does not authorize a download. Do not create directories, fetch packages, or install tools while browsing.
 - For an explicit request to download or export a selected model locally, follow the delivery steps below. If the source files are already available locally, go straight to the [conversion guide](references/convert.md) without searching or downloading again.

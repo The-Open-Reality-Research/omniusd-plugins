@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "theomniusd",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Describe the 3D model you need, compare options, and explore interactive previews. Ask your assistant to download a model and convert it locally to GLB, FBX, OBJ, or another format.",
   "extensions": {
     "com.openai": {
