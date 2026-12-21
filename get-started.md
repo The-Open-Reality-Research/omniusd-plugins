@@ -10,7 +10,7 @@ Look for the `theomniusd@theopenreality` plugin, the MCP endpoint `https://omniu
 
 The plugin bundles the MCP server configuration and the skill. Install it from [the plugin marketplace](https://github.com/The-Open-Reality-Research/omniusd-plugins) using the current client's plugin manager or the matching commands below. Skip completed steps. **After installing the plugin, go straight to step 4.**
 
-Use step 3 only if the client lacks support for this plugin. If a CLI is missing, check the client's plugin manager. Resolve network, permission or reload issues without installing a second copy. If only the user can approve or complete a step, give them that specific action.
+Use step 3 only if the client lacks support for this plugin. If a CLI is missing, check the client's plugin manager. Resolve network or permission issues without installing a second copy. If only the user can approve or complete a step, give them that specific action.
 
 ### Codex
 
@@ -53,11 +53,17 @@ Keep `SKILL.md`, `references/download.md` and `references/convert.md` together w
 
 ## 4. Verify and report
 
-Reload plugins or refresh the client's tool and skill lists. Check both of the following.
+Run the checks available in the current session.
 
 - **MCP** exposes `search_assets`, `get_asset` and `preview_asset`. The client may prefix tool names.
 - **Skills** lists `get-3d-models`, possibly under the plugin name, with both reference files accessible.
 
-Report which installation method you used and what you verified. If the user must approve a connection or start a new chat, give the exact next step and say what remains unverified. If the client lacks one of the two capabilities, identify the missing component and report partial setup.
+Report what you installed and which checks passed or are still pending. If the user must approve a connection, give the exact action.
 
-Once both checks pass, suggest a first request in the user's language, such as “Find three microwaves with two dials and show them side by side.”
+## 5. Open a new window and try a model search
+
+Ask the user to open a new window in the same client and start a fresh agent session. For a CLI client, have them launch the agent in a new terminal window. For a project installation, use the same project.
+
+Give the user this example in their language to paste into the new session.
+
+> Use TheOmniUSD to find a 3D model of a digital camera and show me a preview.
