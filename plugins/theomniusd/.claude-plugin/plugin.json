@@ -1,7 +1,7 @@
 {
   "name": "theomniusd",
-  "version": "2.0.3",
-  "description": "Describe the 3D model you need, compare options, and explore interactive previews. Ask your assistant to download a model and convert it locally to GLB, FBX, OBJ, or another format.",
+  "version": "2.1.0",
+  "description": "Find and preview OpenUSD models. Edit colors and material finishes by part on your computer, then inspect in Blender or convert to GLB, FBX, or OBJ.",
   "author": {
     "name": "TheOpenReality"
   },

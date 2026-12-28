@@ -4,7 +4,7 @@ Set up TheOmniUSD in the current client. Perform the installation yourself and r
 
 ## 1. Check the current installation
 
-Look for the `theomniusd@theopenreality` plugin, the MCP endpoint `https://omniusd.theopenreality.com/mcp` and the `get-3d-models` skill. If both tools and skill already work, go to step 4. Preserve unrelated settings and local edits. If a name points to a different source, resolve the conflict with the user before changing it.
+Look for the `theomniusd@theopenreality` plugin, the MCP endpoint `https://omniusd.theopenreality.com/mcp` and the `get-3d-models` skill. If the tools and skill already work and the editing files listed in step 3 are present, go to step 4. Preserve unrelated settings and local edits. If a name points to a different source, resolve the conflict with the user before changing it.
 
 ## 2. Install the plugin first
 
@@ -49,14 +49,14 @@ Add a remote **Streamable HTTP** server named `theomniusd` at `https://omniusd.t
 
 Import the complete `plugins/theomniusd/skills/get-3d-models` directory from the marketplace above using the client's skill installer. If the client loads skills from disk, copy that directory from the local marketplace or a temporary checkout of branch `main` into the client's skills folder. Use `~/.agents/skills/get-3d-models/` only if the client scans that location.
 
-Keep `SKILL.md`, `references/download.md` and `references/convert.md` together with their relative paths intact. Do not install conversion tools or download 3D models during setup.
+Keep `SKILL.md`, `references/download.md`, `references/convert.md`, `references/edit.md`, and `scripts/edit_materials.py` together with their relative paths intact. Do not install conversion tools or download 3D models during setup.
 
 ## 4. Verify and report
 
 Run the checks available in the current session.
 
 - **MCP** exposes `search_assets`, `get_asset` and `preview_asset`. The client may prefix tool names.
-- **Skills** lists `get-3d-models`, possibly under the plugin name, with both reference files accessible.
+- **Skills** lists `get-3d-models`, possibly under the plugin name, with all three reference files and the editing script accessible.
 
 Report what you installed and which checks passed or are still pending. If the user must approve a connection, give the exact action.
 

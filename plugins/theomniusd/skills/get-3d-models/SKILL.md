@@ -1,12 +1,13 @@
 ---
 name: get-3d-models
-description: Find, compare, preview, and download existing 3D models and scene props. Search by object type, appearance, or how parts should move. Use local tools to convert selected models to GLB, glTF, FBX, OBJ, STL, USDZ, or another requested format.
+description: Find, compare, preview, download, and edit existing 3D models and scene props. Recolor individual OpenUSD parts, adjust metallic and roughness values, and inspect edits in Blender. Search by object type, appearance, or how parts should move. Use local tools to convert selected models to GLB, glTF, FBX, OBJ, STL, USDZ, or another requested format.
 ---
 
 ## Identify the model and output format
 
 Search TheOmniUSD 100k using its MCP tools. Reply in the user's language. Each package contains OpenUSD source files, typically with a `.usdc` entry point. Other formats require local conversion. If the user asks for a wooden chair with armrests in GLB format, search for `带扶手的木椅` and keep GLB as the requested output format. Do not describe a convertible model as a native GLB asset.
 
+- For changes to an existing 3D model, follow [local material editing](references/edit.md) first, including when the user asks for a download, edit, and conversion together. Reuse the most recent edited file for follow-ups. Treat requests for a concept image as image-only. If the intended target is ambiguous, clarify whether to change the model or mock up a preview.
 - For browsing and comparisons, show matches with `preview_asset`. If the user requests a different format, explain the conversion and any limitations relevant to their intended use. Specifying a format, selecting a model, or asking for a link does not authorize a download. Do not create directories, fetch packages, or install tools while browsing.
 - For an explicit request to download or export a selected model locally, follow the delivery steps below. If the source files are already available locally, go straight to the [conversion guide](references/convert.md) without searching or downloading again.
 - If the user only asks how to convert a model, explain the steps. If they require a native file or rule out conversion, explain which source format is available.
@@ -41,4 +42,4 @@ If the user asks for a source or download link, share the dataset page, revision
 
 1. Proceed when the user explicitly requests a local copy, accepts an offer to download a specific model, or sends a download request from the viewer. Reuse the exact ID, source, and revision when available. Ask which model they want only if the choice is ambiguous. If conversion is needed, check local tool availability first.
 2. Follow the [download guide](references/download.md) to fetch the complete model directory. If the specified revision is unavailable, tell the user and stop. If local downloads are unavailable, provide the dataset page, revision, and directory path and say that no files were saved.
-3. Deliver the original package when no other format was requested. Otherwise, follow the [conversion guide](references/convert.md) to export and verify the result. Lead with the paths to the requested file and any supporting resources.
+3. For a requested edit, continue with the [editing guide](references/edit.md) using the downloaded entry point. Otherwise, deliver the original package when no other format was requested. Otherwise, follow the [conversion guide](references/convert.md) to export and verify the result. Lead with the paths to the requested file and any supporting resources.

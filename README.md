@@ -2,7 +2,13 @@
 
 English · [简体中文](./README.zh-CN.md)
 
-Describe how an object looks or moves to find OpenUSD models with your AI agent. Compare matches in a gallery, then open a 3D preview to inspect the parts.
+**Find and edit OpenUSD models with your AI agent.** Model creation is on the roadmap.
+
+| Capability | Availability | What you can do |
+| --- | --- | --- |
+| Find | Available | Search by appearance or motion, compare matches, and inspect moving parts in 3D. |
+| Edit | Available locally | Change a part’s color, metallic finish, or roughness and save a separate USD layer. |
+| Create | Planned | Generate a new 3D model from a description. |
 
 [Try the microwave preview](https://omniusd.theopenreality.com/viewer/spec_q127956_9d504a7513d0ad17d441?language=en). Move the **Hinge** slider to open the door.
 
@@ -18,9 +24,13 @@ Your agent installs the plugin if supported. Otherwise, it connects the MCP serv
 
 ## Try it
 
-> Find three microwaves with two dials and show them side by side.
+> Find a two-dial microwave and show me a 3D preview.
 
-Select a model in the gallery or open the preview link in your browser. The assistant saves the complete model directory only when you request a download or export. Conversion to GLB, FBX, or OBJ requires compatible local tools.
+> Download this model. Give it a satin black body, a silver control panel, a silver handle, and two silver dials. Keep the original.
+
+> Open the edited model in Blender so I can inspect it.
+
+Browsing uses the online viewer. [Material editing](./plugins/theomniusd/skills/get-3d-models/references/edit.md) runs locally with Python and OpenUSD (`pxr`). The new `.usda` layer references the original model. Keep the layer and package together. Blender is optional for inspection. Exporting to GLB, FBX, or OBJ requires a compatible local converter.
 
 ## Online service and privacy
 
