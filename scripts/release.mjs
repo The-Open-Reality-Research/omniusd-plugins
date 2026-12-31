@@ -117,10 +117,11 @@ export function publish({ repo, tag, head, assets, mode, title, ref, releaseId }
       '- `theomniusd.zip` — portable Agent Plugins 1.0.0 package. 标准插件包。',
       '- `SHA256SUMS` — verify the ZIP with `shasum -a 256 -c SHA256SUMS`.',
     ].join('\n')
-    release('create', '--draft', '--target', head, '--title', title, '--notes', notes)
-    draft = findRelease()
+    // The releases list can lag behind a successful create. Use the returned draft directly.
+    draft = api('releases', '--method', 'POST', '-F', 'draft=true',
+      '-f', `tag_name=${tag}`, '-f', `target_commitish=${head}`, '-f', `name=${title}`, '-f', `body=${notes}`)
   }
-  if (!draft?.draft) throw new Error(`No writable draft for ${tag}. A published release cannot be overwritten.`)
+  if (!draft?.draft || draft.tag_name !== tag) throw new Error(`No writable draft for ${tag}. A published release cannot be overwritten.`)
   if (draft.target_commitish !== head) throw new Error(`Draft ${tag} targets another commit.`)
 
   const verified = uploadMissing(draft)

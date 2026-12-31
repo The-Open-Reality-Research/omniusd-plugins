@@ -30,7 +30,19 @@ function github(initial = {}) {
       if (path.endsWith('/commits/refs/tags/' + plan.tag)) return JSON.stringify({ sha: state.tagHead })
       if (path.endsWith('/releases?per_page=100')) {
         assert.deepEqual(args.slice(3), ['--paginate', '--slurp'])
-        return JSON.stringify([[], state.release ? [state.release] : []])
+        return JSON.stringify([[], state.release && !state.staleList ? [state.release] : []])
+      }
+      if (path.endsWith('/releases')) {
+        assert.ok(!state.release)
+        assert.deepEqual(args.slice(3, -1), [
+          '--method', 'POST', '-F', 'draft=true', '-f', 'tag_name=' + plan.tag,
+          '-f', 'target_commitish=' + head, '-f', 'name=' + plan.title, '-f',
+        ])
+        assert.ok(args.at(-1).startsWith('body='))
+        state.notes = args.at(-1).slice(5)
+        state.writes.push('create')
+        state.release = structuredClone(draft)
+        return JSON.stringify(state.release)
       }
       if (path.endsWith('/releases/42') || path.endsWith('/releases/latest'))
         return JSON.stringify(state.release)
@@ -40,13 +52,7 @@ function github(initial = {}) {
     const [action, tag, flag, repo, ...options] = args
     assert.deepEqual([tag, flag, repo], [plan.tag, '--repo', 'github.com/' + plan.repo])
     state.writes.push(action)
-    if (action === 'create') {
-      assert.ok(!state.release)
-      assert.ok(options.includes('--draft'))
-      assert.equal(options[options.indexOf('--target') + 1], head)
-      state.notes = options[options.indexOf('--notes') + 1]
-      state.release = structuredClone(draft)
-    } else if (action === 'upload') {
+    if (action === 'upload') {
       assert.ok(state.release.draft || state.publishedEvent)
       state.uploads = options
       for (const path of options) {
@@ -109,8 +115,8 @@ test('CI rejects a mismatched ref, moved tag or stale release event before any w
   }
 })
 
-test('a new release uploads the exact assets to a draft before publishing as Latest', () => {
-  const { state, gh } = github()
+test('a new draft receives the exact assets and becomes Latest even when the release list is stale', () => {
+  const { state, gh } = github({ staleList: true })
   assert.equal(publish(plan, gh), draft.html_url)
   assert.deepEqual(state.writes, ['create', 'upload', 'edit'])
   assert.deepEqual(state.uploads, plan.assets.map(a => a.path))
