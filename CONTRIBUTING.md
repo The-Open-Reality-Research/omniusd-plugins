@@ -4,7 +4,7 @@ The repository root is the installable plugin. All clients share [`skills/`](./s
 
 ## Update the plugin
 
-1. Edit the static manifests directly. [`plugin.json`](./plugin.json) defines the plugin ID and release version. Keep the ID stable. Match the release version in `package.json`, `server.json`, the client manifests and the Claude catalog's `metadata.version`. For example, version `1.0.0` produces the tag `v1.0.0`.
+1. Edit the static manifests directly. [`plugin.json`](./plugin.json) defines the plugin ID and release version. Keep the ID stable and let `pnpm release` update the version fields.
 2. [`mcp.json`](./mcp.json) declares the Streamable HTTP connection. Keep its endpoint in sync with the remote server metadata in [`server.json`](./server.json) and any client manifest that includes the URL. Preserve each client's transport syntax. Match the service key in `extensions["com.doubao"].mcpServers` to the server key in `mcp.json`.
 3. Edit [the skill](./skills/get-3d-models/SKILL.md) and its references and scripts together. Keep the skill's display metadata. For a standalone copy of the skill, place `mcp.json` next to `SKILL.md` so the helper can find the server. When adding a runtime file, include it in the ZIP allowlist in [`scripts/package.mjs`](./scripts/package.mjs).
 4. Run the checks below. Commit the edited files together. Git ignores `dist/`.
@@ -14,7 +14,7 @@ The repository root is the installable plugin. All clients share [`skills/`](./s
 | `npm run check` | Validate the checked-in manifests and paths without rewriting files. |
 | `npm test` | Run the automated checks and tests. |
 | `npm run bundle` | Write `theomniusd.zip` and `SHA256SUMS` to `dist/`. |
-| `npm run release` | Preview a release offline, including tests, packaging and checksum verification. |
+| `pnpm release --dry-run` or `npm run release -- --dry-run` | Test, package and verify the current version offline. Only `dist/` changes. |
 
 ## Marketplace catalogs
 
@@ -38,29 +38,24 @@ Publish one ZIP targeting the [Agent Plugins](https://agent-plugins.org/) 1.0.0 
 
 ## GitHub Releases
 
-[GitHub CLI](https://cli.github.com/manual/gh_release_create) is needed for remote modes. Sign in to GitHub.com with write access to the repository. A local preview can run without GitHub access or a clean working tree.
+Start on `main` with a clean working tree and Git push access to `origin`. Run this command in the repository root with Node.js 22+, Python 3 and pnpm installed.
 
 ```sh
-npm run release
+pnpm release
 ```
 
-This checks the hand-written catalogs and portable manifests, tests the tag and package, builds the ZIP and verifies its checksum. It does not commit, push or contact GitHub. `npm run release -- --dry-run` is equivalent.
+1. Choose `patch`, `minor`, `major` or enter a higher `X.Y.Z`. For the first release, choose `current` to publish the existing version. This option requires an unused tag.
+2. Confirm the version. The command synchronizes ten files — `plugin.json`, `package.json`, `server.json`, six client manifests and the Claude catalog's `metadata.version`. It runs tests, builds the ZIP and checks its digest.
+3. If the version changed, the command commits the update. It pushes `main` and the matching tag (for example, `v1.0.0`) atomically. GitHub accepts both updates or neither.
+4. The tag starts the [release workflow](./.github/workflows/release.yml). It tests and packages the tagged commit, uploads both files to a draft, verifies their sizes and SHA-256 digests, then publishes the draft as [Latest](https://github.com/TheOpenReality/omniusd-plugins/releases/latest).
 
-After review, commit the changes and push them to `main`. The following optional command uploads a draft and leaves it unpublished for inspection.
+Keep `main` at the tagged commit until publication completes. If an upload is interrupted, rerun the same job in [Actions](https://github.com/TheOpenReality/omniusd-plugins/actions/workflows/release.yml). Keep the tag on its original commit. The workflow fills in missing files without overwriting existing ones. Inspect any unexpected file, mismatched digest or conflicting draft on GitHub before retrying.
 
-```sh
-npm run release -- --draft
-```
+If you publish a release in GitHub's web interface, use the exact `vX.Y.Z` tag matching the manifests. The workflow checks the tagged commit and adds any missing assets to that release. For immutable releases, use `pnpm release` so both files are attached before publication.
 
-To create and publish a release in one step, or to finish the matching draft, run the publishing command.
+### Manual fallback
 
-```sh
-npm run release -- --publish
-```
-
-Both remote modes require a clean checkout matching the current GitHub `main` commit. The script pins the draft to that commit. It checks an existing tag before reuse and lets GitHub create a missing tag at publication. It verifies every uploaded file against its size and SHA-256 digest before making the release Latest. It never replaces a published version or clobbers an asset. Retry an interrupted upload from the same clean checkout. An unexpected file, digest mismatch or draft targeting another commit requires inspection on GitHub.
-
-The [Latest download links](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases) start working after the first published release. Keep asset names stable. The [CI workflow](./.github/workflows/test.yml) only tests and packages changes. Publishing a release does not list a plugin in a third-party store.
+If Actions is unavailable, use a clean checkout matching GitHub's current `main` and sign in to [GitHub CLI](https://cli.github.com/manual/gh_release_create) with write access. Run `pnpm release --draft` to upload a draft for inspection. Run `pnpm release --publish` to create or finish a matching draft and publish it. Both use the version already in the manifests.
 
 ## Installation guide
 

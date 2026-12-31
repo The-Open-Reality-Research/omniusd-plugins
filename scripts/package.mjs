@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { lstatSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const codexCatalog = '.agents/plugins/marketplace.json'
@@ -23,17 +23,30 @@ const clients = [
 
 // Accept only regular files from the explicit lists above. Check parent
 // directories too, including the output directory and any existing ZIPs.
-function file(path, output = false) {
-  let current = root
+function file(path, output = false, base = root) {
+  let current = base
   for (const part of path.split('/')) {
     current = join(current, part)
     const stat = lstatSync(current, { throwIfNoEntry: false })
-    if (!stat && output) return join(root, path)
+    if (!stat && output) return join(base, path)
     assert(stat, `Missing ${path}`)
     assert(!stat.isSymbolicLink(), `Unexpected symlink: ${current}`)
-    if (current === join(root, path)) assert(stat.isFile(), `Expected file: ${path}`)
+    if (current === join(base, path)) assert(stat.isFile(), `Expected file: ${path}`)
   }
   return current
+}
+
+// Prepare all edits before writing any file. Schema versions are independent.
+export function versionUpdates(cwd, version) {
+  return ['plugin.json', 'package.json', 'server.json', ...clients, claudeCatalog].flatMap(path => {
+    const target = file(path, false, cwd)
+    const before = readFileSync(target, 'utf8')
+    const manifest = JSON.parse(before)
+    const entry = path === claudeCatalog ? manifest.metadata : manifest
+    if (entry.version === version) return []
+    entry.version = version
+    return [{ path, target, before, after: JSON.stringify(manifest, null, 2) + '\n' }]
+  })
 }
 
 function json(path) {
@@ -106,7 +119,9 @@ function bundle(name) {
   writeFileSync(checksums, `${digest}  ${archive}\n`)
 }
 
-const [mode, ...extra] = process.argv.slice(2)
-assert(['--check', '--bundle'].includes(mode) && !extra.length, 'Use --check or --bundle')
-const name = check()
-if (mode === '--bundle') bundle(name)
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const [mode, ...extra] = process.argv.slice(2)
+  assert(['--check', '--bundle'].includes(mode) && !extra.length, 'Use --check or --bundle')
+  const name = check()
+  if (mode === '--bundle') bundle(name)
+}

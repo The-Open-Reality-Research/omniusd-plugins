@@ -27,7 +27,7 @@ function github(initial = {}) {
       if (path.endsWith('/git/ref/heads/main')) return JSON.stringify({ object: { sha: state.main } })
       if (path.endsWith('/git/matching-refs/tags/' + plan.tag))
         return JSON.stringify(state.tagHead ? [{ ref: 'refs/tags/' + plan.tag }] : [])
-      if (path.endsWith('/commits/' + plan.tag)) return JSON.stringify({ sha: state.tagHead })
+      if (path.endsWith('/commits/refs/tags/' + plan.tag)) return JSON.stringify({ sha: state.tagHead })
       if (path.endsWith('/releases?per_page=100')) {
         assert.deepEqual(args.slice(3), ['--paginate', '--slurp'])
         return JSON.stringify([[], state.release ? [state.release] : []])
@@ -47,7 +47,7 @@ function github(initial = {}) {
       state.notes = options[options.indexOf('--notes') + 1]
       state.release = structuredClone(draft)
     } else if (action === 'upload') {
-      assert.ok(state.release.draft)
+      assert.ok(state.release.draft || state.publishedEvent)
       state.uploads = options
       for (const path of options) {
         const asset = uploaded.find(a => 'dist/' + a.name === path)
@@ -66,14 +66,47 @@ function github(initial = {}) {
   return { state, gh }
 }
 
-test('release defaults to offline preview and rejects conflicting or unknown modes', () => {
-  assert.equal(modeFor([]), 'dry-run')
+test('release defaults to version selection and rejects conflicting or unknown modes', () => {
+  assert.equal(modeFor([]), 'interactive')
   assert.equal(modeFor(['--dry-run']), 'dry-run')
+  assert.equal(modeFor(['--ci']), 'ci')
   assert.equal(modeFor(['--publish']), 'publish')
   assert.equal(modeFor(['--draft']), 'draft')
   assert.throws(() => modeFor(['--dry-run', '--publish']))
   assert.throws(() => modeFor(['--pubish']))
   assert.throws(() => publish({ ...plan, mode: 'dry-run' }, assert.fail), /remote mode/)
+})
+
+const ci = { ...plan, mode: 'ci', ref: 'refs/tags/' + plan.tag }
+
+test('a tag push publishes once and a rerun only verifies the assets', () => {
+  const { state, gh } = github({ tagHead: head })
+  publish(ci, gh)
+  publish(ci, gh)
+  assert.deepEqual(state.writes, ['create', 'upload', 'edit'])
+  assert.equal(state.release.draft, false)
+})
+
+test('a published event fills only missing files from the tagged commit, even after main advances', () => {
+  const release = { ...draft, draft: false, target_commitish: 'main', assets: [uploaded[0]] }
+  const { state, gh } = github({ main: 'newer', tagHead: head, release, publishedEvent: true })
+  publish({ ...ci, releaseId: '42' }, gh)
+  assert.deepEqual(state.writes, ['upload'])
+  assert.deepEqual(state.uploads, ['dist/SHA256SUMS'])
+})
+
+test('CI rejects a mismatched ref, moved tag or stale release event before any write', () => {
+  for (const [options, initial] of [
+    [{ ref: 'refs/tags/v9.9.9' }, {}],
+    [{}, { tagHead: 'different' }],
+    [{ releaseId: '42' }, {}],
+    [{ releaseId: '42' }, { release: draft }],
+    [{ releaseId: '77' }, { release: { ...draft, draft: false } }],
+  ]) {
+    const { state, gh } = github({ tagHead: head, ...initial })
+    assert.throws(() => publish({ ...ci, ...options }, gh), /Expected tag|different commit|published release/)
+    assert.deepEqual(state.writes, [])
+  }
 })
 
 test('a new release uploads the exact assets to a draft before publishing as Latest', () => {

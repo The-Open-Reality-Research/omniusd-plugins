@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://omniusd.theopenreality.com/get-started.md">安装指南</a> ·
+  <a href="https://github.com/TheOpenReality/omniusd-plugins/releases/latest">最新版本</a> ·
   <a href="https://omniusd.theopenreality.com/viewer/spec_q127956_9d504a7513d0ad17d441?language=zh">3D 演示</a> ·
   <a href="https://github.com/TheOpenReality/TheOmniUSD">数据集</a> ·
   <a href="./README.md">English</a>
@@ -67,9 +68,9 @@
 
 仓库根目录就是插件目录。需要[客户端专用清单或市场索引](./CONTRIBUTING.md#marketplace-catalogs)时，请从仓库安装。发布版本以 [`plugin.json`](./plugin.json) 为准。
 
-使用 Node.js 22+ 和 Python 3，运行 `npm run release` 即可在本地离线预演发布。脚本会检查清单、运行测试，并在 `dist/` 中生成一个符合 Agent Plugins 1.0.0 规范的插件包 `theomniusd.zip` 和校验文件 `SHA256SUMS`。
+准备好 Node.js 22+、Python 3 和 pnpm 后，运行 `pnpm release --dry-run` 即可离线测试并打包当前版本。`dist/` 中会生成符合 Agent Plugins 1.0.0 规范的插件包 `theomniusd.zip` 和校验文件 `SHA256SUMS`。
 
-[打包与发布](./CONTRIBUTING.md)
+[正式发布](./CONTRIBUTING.md#github-releases)时，先在 `main` 分支提交所有改动，再运行 `pnpm release`。选好版本并确认后，脚本会同步各份清单的版本号，检查通过后一起推送 `main` 和版本标签。GitHub Actions 会自动打包并发布带有这两个附件的 Release。
 
 ## 许可
 

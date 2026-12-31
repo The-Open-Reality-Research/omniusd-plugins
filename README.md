@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://omniusd.theopenreality.com/get-started.md">Install</a> ·
+  <a href="https://github.com/TheOpenReality/omniusd-plugins/releases/latest">Latest release</a> ·
   <a href="https://omniusd.theopenreality.com/viewer/spec_q127956_9d504a7513d0ad17d441?language=en">3D demo</a> ·
   <a href="https://github.com/TheOpenReality/TheOmniUSD">Dataset</a> ·
   <a href="./README.zh-CN.md">简体中文</a>
@@ -67,9 +68,9 @@ Creation is on the roadmap. Today you can find existing models, inspect joint mo
 
 The repository root is the plugin. Use the repository for installations that need [client-specific manifests or marketplace catalogs](./CONTRIBUTING.md#marketplace-catalogs). [`plugin.json`](./plugin.json) sets the release version.
 
-With Node.js 22+ and Python 3, run `npm run release` for an offline preview. It checks the manifests, runs the tests and writes a single Agent Plugins 1.0.0 package (`theomniusd.zip`) and its checksum file (`SHA256SUMS`) to `dist/`.
+With Node.js 22+, Python 3 and pnpm, run `pnpm release --dry-run` to test and build the current version offline. The Agent Plugins 1.0.0 package (`theomniusd.zip`) and checksum file (`SHA256SUMS`) go in `dist/`.
 
-[Packaging and releases](./CONTRIBUTING.md)
+To [publish a release](./CONTRIBUTING.md#github-releases), run `pnpm release` from a clean `main` checkout. Choose a version and confirm. The command updates the manifests, runs checks and pushes `main` and the version tag together. GitHub Actions publishes the release with both files attached.
 
 ## License
 
