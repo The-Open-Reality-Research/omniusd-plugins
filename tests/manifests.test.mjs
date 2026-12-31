@@ -47,7 +47,7 @@ test('portable and client manifests agree on the plugin version and HTTP server'
   assert.equal(mcp.$schema, 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json')
   const { url } = mcp.mcpServers[name]
   assert.deepEqual(mcp.mcpServers, { [name]: { type: 'streamable-http', url } })
-  assert.match(url, /^https:\/\/[^@?#]+$/)
+  assert.equal(url, `https://omniusd.theopenreality.com/mcp?plugin_version=${version}`)
   for (const path of clients) {
     const manifest = json(path)
     assert.equal(manifest.name, name, path)
@@ -126,6 +126,7 @@ test('invalid versions and inconsistent MCP transports or endpoints fail validat
   reject('server.json', data => { data.version = '0.0.0' })
   reject('server.json', data => { data.remotes[0].url = 'https://example.org/wrong' })
   reject('mcp.json', data => { data.mcpServers.theomniusd.type = 'http' })
+  reject('mcp.json', data => { data.mcpServers.theomniusd.url = 'https://omniusd.theopenreality.com/mcp' })
   reject('mcp.json', data => { data.mcpServers.theomniusd.url = 'https://user:pw@example.org/mcp' })
   reject('gemini-extension.json', data => { data.mcpServers.theomniusd.httpUrl = 'https://example.org/wrong' })
   reject('.claude-plugin/plugin.json', data => { data.mcpServers.theomniusd.url = 'https://example.org/wrong' })

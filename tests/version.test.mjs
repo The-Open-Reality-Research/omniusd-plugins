@@ -16,7 +16,7 @@ test('version choices reset lower fields and accept only increasing stable versi
 
 const catalog = '.claude-plugin/marketplace.json'
 const manifests = [
-  'plugin.json', 'package.json', 'server.json', catalog, 'gemini-extension.json',
+  'plugin.json', 'package.json', 'server.json', 'mcp.json', catalog, 'gemini-extension.json',
   '.claude-plugin/plugin.json', '.codex-plugin/plugin.json', '.cursor-plugin/plugin.json',
   '.github/plugin/plugin.json', '.kimi-plugin/plugin.json',
 ]
@@ -48,14 +48,19 @@ function fixture(t) {
   return { git, read, remote, run, version: read('plugin.json').version }
 }
 
-test('patch builds all ten updated manifests and pushes one commit and its tag', async t => {
+test('patch synchronizes manifests and MCP URLs and pushes one commit and its tag', async t => {
   const { git, read, remote, run, version } = fixture(t)
   const [major, minor, patch] = version.split('.')
   const next = `${major}.${minor}.${BigInt(patch) + 1n}`
   const expected = new Map(manifests.map(file => [file, read(file)]))
   for (const [file, data] of expected) {
     const target = file === catalog ? data.metadata : data
-    target.version = next
+    if (file !== 'mcp.json') target.version = next
+    const server = data.remotes?.[0] ?? data.mcpServers?.theomniusd
+    if (server) {
+      const key = file === 'gemini-extension.json' ? 'httpUrl' : 'url'
+      server[key] = `https://omniusd.theopenreality.com/mcp?plugin_version=${next}`
+    }
   }
   const before = remote('main')
   let built = false

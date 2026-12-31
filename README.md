@@ -60,7 +60,7 @@ Creation is on the roadmap. Today you can find existing models, inspect joint mo
 
 ## Privacy
 
-- **Search and preview.** Your client sends search terms, filters and model IDs to `https://omniusd.theopenreality.com/mcp`. Preview requests also include the viewer language (`zh` or `en`). The service uses IP addresses to limit request rates. Keep confidential details out of searches.
+- **Search and preview.** Your client sends the plugin version to `https://omniusd.theopenreality.com/mcp` via `plugin_version`. If the version is missing or mismatched, the server instructs the agent to reinstall and verify the matching version. Searches send search terms, filters and model IDs. Previews also send the viewer language (`zh` or `en`). The service uses IP addresses to limit request rates. Keep confidential details out of searches.
 - **Model files.** Even without a full download, the viewer loads thumbnails, USD layers and textures. Your browser or client may request these files directly from ModelScope, Hugging Face or their content delivery networks. These providers can see the requesting IP address and file path.
 - **Local edits.** The material editor reads your model and writes a separate layer locally. It does not upload either file. Your AI client may process prompts and tool output, including file paths and material names, under its own privacy policy.
 

@@ -7,7 +7,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://omniusd.theopenreality.com/mcp"
+      "url": "https://omniusd.theopenreality.com/mcp?plugin_version=1.0.0"
     }
   ]
 }

@@ -38,13 +38,21 @@ function file(path, output = false, base = root) {
 
 // Prepare all edits before writing any file. Schema versions are independent.
 export function versionUpdates(cwd, version) {
-  return ['plugin.json', 'package.json', 'server.json', ...clients, claudeCatalog].flatMap(path => {
+  return ['plugin.json', 'package.json', 'server.json', 'mcp.json', ...clients, claudeCatalog].flatMap(path => {
     const target = file(path, false, cwd)
     const before = readFileSync(target, 'utf8')
     const manifest = JSON.parse(before)
+    const original = JSON.stringify(manifest)
     const entry = path === claudeCatalog ? manifest.metadata : manifest
-    if (entry.version === version) return []
-    entry.version = version
+    if (path !== 'mcp.json') entry.version = version
+    const server = path === 'server.json' ? manifest.remotes[0] : manifest.mcpServers?.theomniusd
+    if (server) {
+      const key = path === 'gemini-extension.json' ? 'httpUrl' : 'url'
+      const endpoint = new URL(server[key])
+      endpoint.searchParams.set('plugin_version', version)
+      server[key] = endpoint.href
+    }
+    if (JSON.stringify(manifest) === original) return []
     return [{ path, target, before, after: JSON.stringify(manifest, null, 2) + '\n' }]
   })
 }
@@ -67,9 +75,10 @@ function check() {
   const mcp = json('mcp.json')
   assert.equal(mcp.$schema, 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json')
   const url = mcp.mcpServers?.[name]?.url
-  assert.match(url, /^https:\/\/[^@?#]+$/, 'mcp.json: expected a public HTTPS endpoint')
+  assert.match(url, /^https:\/\/[^@?#]+\?[^#]+$/, 'mcp.json: expected a versioned public HTTPS endpoint')
   const endpoint = new URL(url)
   assert(!endpoint.username && !endpoint.password, 'mcp.json: credentials are not allowed')
+  assert.equal(endpoint.search, `?plugin_version=${version}`, 'mcp.json: plugin_version mismatch')
   const remote = { type: 'streamable-http', url }
   assert.deepEqual(mcp.mcpServers, { [name]: remote }, 'mcp.json: expected one Streamable HTTP server')
   const registry = json('server.json')

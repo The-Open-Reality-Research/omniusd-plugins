@@ -5,7 +5,7 @@ The repository root is the installable plugin. All clients share [`skills/`](./s
 ## Update the plugin
 
 1. Edit the static manifests directly. [`plugin.json`](./plugin.json) defines the plugin ID and release version. Keep the ID stable and let `pnpm release` update the version fields.
-2. [`mcp.json`](./mcp.json) declares the Streamable HTTP connection. Keep its endpoint in sync with the remote server metadata in [`server.json`](./server.json) and any client manifest that includes the URL. Preserve each client's transport syntax. Match the service key in `extensions["com.doubao"].mcpServers` to the server key in `mcp.json`.
+2. [`mcp.json`](./mcp.json) declares the Streamable HTTP connection. The `plugin_version` query parameter carries the installed release to the server. Keep the endpoint in sync across [`server.json`](./server.json) and client manifests. Preserve each client's transport syntax. Match the service key in `extensions["com.doubao"].mcpServers` to the server key in `mcp.json`.
 3. Edit [the skill](./skills/get-3d-models/SKILL.md) and its references and scripts together. Keep the skill's display metadata. For a standalone copy of the skill, place `mcp.json` next to `SKILL.md` so the helper can find the server. When adding a runtime file, include it in the ZIP allowlist in [`scripts/package.mjs`](./scripts/package.mjs).
 4. Run the checks below. Commit the edited files together. Git ignores `dist/`.
 
@@ -45,7 +45,7 @@ pnpm release
 ```
 
 1. Choose `patch`, `minor`, `major` or enter a higher `X.Y.Z`. For the first release, choose `current` to publish the existing version. This option requires an unused tag.
-2. Confirm the version. The command synchronizes ten files — `plugin.json`, `package.json`, `server.json`, six client manifests and the Claude catalog's `metadata.version`. It runs tests, builds the ZIP and checks its digest.
+2. Confirm the version. The command synchronizes the release fields and all MCP URLs, including `mcp.json`. It runs tests, builds the ZIP and checks its digest. Coordinate the server deployment with the same version.
 3. If the version changed, the command commits the update. It pushes `main` and the matching tag (for example, `v1.0.0`) atomically. GitHub accepts both updates or neither.
 4. The tag starts the [release workflow](./.github/workflows/release.yml). It tests and packages the tagged commit, uploads both files to a draft, verifies their sizes and SHA-256 digests, then publishes the draft as [Latest](https://github.com/TheOpenReality/omniusd-plugins/releases/latest).
 

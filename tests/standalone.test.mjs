@@ -7,6 +7,7 @@ import { test } from 'node:test'
 import { run } from '../skills/get-3d-models/scripts/omniusd.mjs'
 
 const endpoint = JSON.parse(readFileSync('mcp.json', 'utf8')).mcpServers.theomniusd.url
+const { version } = JSON.parse(readFileSync('plugin.json', 'utf8'))
 const id = 'spec_q127956_9d504a7513d0ad17d441'
 const other = 'spec_q22645_97fef803eb88ced0b9e4'
 const rpc = result => Response.json({ jsonrpc: '2.0', id: 1, result })
@@ -15,6 +16,7 @@ async function invoke(args, name, parameters, result) {
   const writes = []
   await run(args, async (url, init) => {
     assert.equal(url.href, endpoint)
+    assert.equal(url.searchParams.get('plugin_version'), version)
     assert.equal(init.method, 'POST')
     assert.equal(init.redirect, 'error')
     assert.ok(init.signal instanceof AbortSignal)
