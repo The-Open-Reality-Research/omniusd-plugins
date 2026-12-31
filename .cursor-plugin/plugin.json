@@ -1,7 +1,7 @@
 {
   "name": "theomniusd",
   "version": "1.0.0",
-  "description": "Find, preview and edit OpenUSD models.",
+  "description": "Search for 3D models and preview them in chat.",
   "author": {
     "name": "TheOpenReality"
   },

@@ -1,7 +1,7 @@
 {
   "name": "theomniusd",
   "version": "1.0.0",
-  "description": "Find, preview and edit OpenUSD models.",
+  "description": "Search for 3D models and preview them in chat.",
   "author": {
     "name": "TheOpenReality"
   },
@@ -15,8 +15,8 @@
   },
   "interface": {
     "displayName": "TheOmniUSD 100k",
-    "shortDescription": "Find, preview and edit OpenUSD models.",
-    "longDescription": "Find and preview OpenUSD models. Edit colors and material finishes by part on your computer, then inspect in Blender or convert to GLB, FBX, or OBJ.",
+    "shortDescription": "Search for 3D models and preview them in chat.",
+    "longDescription": "Find existing 3D models and scene props in TheOmniUSD. Compare matches in an interactive 3D viewer, then download, edit materials or convert files on request.",
     "developerName": "TheOpenReality",
     "category": "Productivity",
     "defaultPrompt": [

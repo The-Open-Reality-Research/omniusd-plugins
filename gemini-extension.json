@@ -1,7 +1,7 @@
 {
   "name": "theomniusd",
   "version": "1.0.0",
-  "description": "Find and preview OpenUSD models. Edit colors and material finishes by part on your computer, then inspect in Blender or convert to GLB, FBX, or OBJ.",
+  "description": "Find existing 3D models and scene props in TheOmniUSD. Compare matches in an interactive 3D viewer, then download, edit materials or convert files on request.",
   "mcpServers": {
     "theomniusd": {
       "httpUrl": "https://omniusd.theopenreality.com/mcp?plugin_version=1.0.0"

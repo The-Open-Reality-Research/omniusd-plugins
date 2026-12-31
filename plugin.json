@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "theomniusd",
   "version": "1.0.0",
-  "description": "Find and preview OpenUSD models. Edit colors and material finishes by part on your computer, then inspect in Blender or convert to GLB, FBX, or OBJ.",
+  "description": "Find existing 3D models and scene props in TheOmniUSD. Compare matches in an interactive 3D viewer, then download, edit materials or convert files on request.",
   "author": {
     "name": "TheOpenReality"
   },
@@ -25,8 +25,8 @@
         "en": "TheOmniUSD 100k"
       },
       "displayDescription": {
-        "zh": "查找和预览 OpenUSD 模型，在本地按部件调整颜色和材质，用 Blender 检查结果或转换为 GLB、FBX、OBJ。",
-        "en": "Find and preview OpenUSD models. Edit colors and material finishes by part on your computer, then inspect in Blender or convert to GLB, FBX, or OBJ."
+        "zh": "搜索现有的 3D 模型，在交互式预览中比较候选，按需下载、修改材质或转换格式。",
+        "en": "Find existing 3D models and scene props in TheOmniUSD. Compare matches in an interactive 3D viewer, then download, edit materials or convert files on request."
       },
       "mcpServers": {
         "theomniusd": {
@@ -44,8 +44,8 @@
     "com.openai": {
       "interface": {
         "displayName": "TheOmniUSD 100k",
-        "shortDescription": "Find, preview and edit OpenUSD models.",
-        "longDescription": "Find and preview OpenUSD models. Edit colors and material finishes by part on your computer, then inspect in Blender or convert to GLB, FBX, or OBJ.",
+        "shortDescription": "Search for 3D models and preview them in chat.",
+        "longDescription": "Find existing 3D models and scene props in TheOmniUSD. Compare matches in an interactive 3D viewer, then download, edit materials or convert files on request.",
         "developerName": "TheOpenReality",
         "category": "Productivity",
         "defaultPrompt": [
