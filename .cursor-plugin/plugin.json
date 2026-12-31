@@ -1,0 +1,16 @@
+{
+  "name": "theomniusd",
+  "version": "1.0.0",
+  "description": "Find, preview and edit OpenUSD models.",
+  "author": {
+    "name": "TheOpenReality"
+  },
+  "logo": "./assets/icon.jpg",
+  "repository": "https://github.com/TheOpenReality/omniusd-plugins",
+  "license": "MIT",
+  "mcpServers": {
+    "theomniusd": {
+      "url": "https://omniusd.theopenreality.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+/dist/
+/node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local settings and credentials. Keep the sanitized template in Git.
+.env
+.env.*
+!.env.example
+.claude/settings.local.json

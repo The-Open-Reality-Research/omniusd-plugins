@@ -1,0 +1,11 @@
+{
+  "name": "theomniusd",
+  "version": "1.0.0",
+  "description": "Find, preview and edit OpenUSD models.",
+  "mcpServers": {
+    "theomniusd": {
+      "type": "http",
+      "url": "https://omniusd.theopenreality.com/mcp"
+    }
+  }
+}

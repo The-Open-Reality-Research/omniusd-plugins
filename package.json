@@ -1,0 +1,22 @@
+{
+  "name": "omniusd-plugins",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/package.mjs --check",
+    "test": "npm run check && node --test",
+    "bundle": "node scripts/package.mjs --bundle",
+    "release": "node scripts/release.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "pi": {
+    "extensions": [
+      "./pi-extension/index.mjs"
+    ],
+    "skills": [
+      "./skills/*/SKILL.md"
+    ]
+  }
+}

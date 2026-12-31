@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.TheOpenReality/theomniusd",
+  "title": "TheOmniUSD 100k",
+  "description": "Search OpenUSD models, inspect thumbnails and open interactive 3D previews.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://omniusd.theopenreality.com/mcp"
+    }
+  ]
+}

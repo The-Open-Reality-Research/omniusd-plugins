@@ -1,41 +1,80 @@
-# TheOmniUSD 100k
+<h1 align="center">
+  <a href="https://omniusd.theopenreality.com/viewer/spec_q127956_9d504a7513d0ad17d441?language=en">
+    <img src="./docs/images/agent-plugin.jpg" width="100%" alt="TheOmniUSD 100k · OpenUSD Agent Plugin">
+  </a>
+</h1>
 
-English · [简体中文](./README.zh-CN.md)
+<p align="center">
+  <strong>TheOmniUSD is a standard <a href="https://agent-plugins.org/">Agent Plugin</a> for OpenUSD.</strong><br>
+  Find models by how they move, preview them in 3D and edit materials locally.
+</p>
 
-**Find and edit OpenUSD models with your AI agent.** Model creation is on the roadmap.
+<p align="center">
+  <a href="https://omniusd.theopenreality.com/get-started.md">Install</a> ·
+  <a href="https://omniusd.theopenreality.com/viewer/spec_q127956_9d504a7513d0ad17d441?language=en">3D demo</a> ·
+  <a href="https://github.com/TheOpenReality/TheOmniUSD">Dataset</a> ·
+  <a href="./README.zh-CN.md">简体中文</a>
+</p>
 
-| Capability | Availability | What you can do |
-| --- | --- | --- |
-| Find | Available | Search by appearance or motion, compare matches, and inspect moving parts in 3D. |
-| Edit | Available locally | Change a part’s color, metallic finish, or roughness and save a separate USD layer. |
-| Create | Planned | Generate a new 3D model from a description. |
-
-[Try the microwave preview](https://omniusd.theopenreality.com/viewer/spec_q127956_9d504a7513d0ad17d441?language=en). Move the **Hinge** slider to open the door.
-
-## Let your agent set it up
-
-Copy this message and paste it into the agent you want to use.
+## Quick start
 
 ```text
-Read https://omniusd.theopenreality.com/get-started.md and set up TheOmniUSD for me.
+Follow https://omniusd.theopenreality.com/get-started.md to install TheOmniUSD for this client and verify the skill and MCP tools.
 ```
 
-Your agent installs the plugin if supported. Otherwise, it connects the MCP server and installs the `get-3d-models` skill separately. [View the setup guide](./get-started.md)
+## Example workflow
 
-## Try it
+> Find a microwave with two dials, a left-hinged door and a removable glass turntable. Show me a 3D preview first.
 
-> Find a two-dial microwave and show me a 3D preview.
+![Workflow from model search to joint preview, download on request and a separate material layer.](./docs/images/workflow.svg)
 
-> Download this model. Give it a satin black body, a silver control panel, a silver handle, and two silver dials. Keep the original.
+**01&nbsp;&nbsp; Search**<br>
+Your agent searches by appearance and motion with `search_assets` and checks thumbnails with `get_asset`. [Compare a side-hinged microwave with a drop-down model](https://omniusd.theopenreality.com/viewer/gallery?items=spec_q127956_9d504a7513d0ad17d441.modelscope.master,spec_q127956_467d48d755908529841c.modelscope.master&language=en).
 
-> Open the edited model in Blender so I can inspect it.
+**02&nbsp;&nbsp; Preview**<br>
+`preview_asset` opens an interactive viewer. [Try the microwave](https://omniusd.theopenreality.com/viewer/spec_q127956_9d504a7513d0ad17d441?language=en) and drag the door to check which way it swings. You can stop here without saving a local copy.
 
-Browsing uses the online viewer. [Material editing](./plugins/theomniusd/skills/get-3d-models/references/edit.md) runs locally with Python and OpenUSD (`pxr`). The new `.usda` layer references the original model. Keep the layer and package together. Blender is optional for inspection. Exporting to GLB, FBX, or OBJ requires a compatible local converter.
+> Download this one. Make the shell and door satin black. Give the control panel, handle and both dials a silver finish. Keep the original.
 
-## Online service and privacy
+**03&nbsp;&nbsp; Download**<br>
+Once you ask, your agent [downloads the model package](./skills/get-3d-models/references/download.md) from ModelScope or Hugging Face, preserving the relative paths between the `.usdc` entry point, textures and other files.
 
-The plugin sends search terms and model IDs to the MCP service at `https://omniusd.theopenreality.com/mcp`. Leave confidential details out of your searches. When you request a download, your client fetches files directly from ModelScope or Hugging Face.
+**04&nbsp;&nbsp; Edit materials**<br>
+The [local material editor](./skills/get-3d-models/references/edit.md) saves the changes to a separate `.usda` layer. Import that layer into Blender to see the black and silver finish. The layer references the original model, so keep their relative paths intact.
+
+[Compare the original and edited finishes ↗](https://theopenreality.github.io/TheOmniUSD/#material-editor)
+
+## FAQ
+
+**What does 100k mean?**<br>
+[TheOmniUSD’s modeling plan](https://github.com/TheOpenReality/TheOmniUSD#readme) covers **100,000 structural variants**. A side-hinged door and a drop-down door count as different designs. Repainting a door keeps the same design.
+
+**What do I need to install?**<br>
+You can preview models in a browser. Material edits require local Python and OpenUSD (`pxr`). [Exporting GLB, FBX or OBJ](./skills/get-3d-models/references/convert.md) requires a compatible converter. Keep the OpenUSD source for joints and physics data that may be lost on export.
+
+**Can I generate a new model from a prompt?**<br>
+Creation is on the roadmap. Today you can find existing models, inspect joint motion and edit materials. Use a simulator to test gravity or collisions.
+
+## Privacy
+
+- **Search and preview.** Your client sends search terms, filters and model IDs to `https://omniusd.theopenreality.com/mcp`. Preview requests also include the viewer language (`zh` or `en`). The service uses IP addresses to limit request rates. Keep confidential details out of searches.
+- **Model files.** Even without a full download, the viewer loads thumbnails, USD layers and textures. Your browser or client may request these files directly from ModelScope, Hugging Face or their content delivery networks. These providers can see the requesting IP address and file path.
+- **Local edits.** The material editor reads your model and writes a separate layer locally. It does not upload either file. Your AI client may process prompts and tool output, including file paths and material names, under its own privacy policy.
+
+[Report a security issue privately](./SECURITY.md)
+
+## Development and releases
+
+The repository root is the plugin. Use the repository for installations that need [client-specific manifests or marketplace catalogs](./CONTRIBUTING.md#marketplace-catalogs). [`plugin.json`](./plugin.json) sets the release version.
+
+With Node.js 22+ and Python 3, run `npm run release` for an offline preview. It checks the manifests, runs the tests and writes a single Agent Plugins 1.0.0 package (`theomniusd.zip`) and its checksum file (`SHA256SUMS`) to `dist/`.
+
+[Packaging and releases](./CONTRIBUTING.md)
 
 ## License
 
-The [MIT License](./LICENSE) covers the plugin in this repository. The 3D models have separate licenses. Check the license on the source dataset before using a model.
+**Plugin code** is available under the [MIT License](./LICENSE). Models and textures have their own terms.
+
+**TheOmniUSD-100k models**, including the microwave above, are listed on [ModelScope](https://www.modelscope.cn/datasets/TheOpenReality/TheOmniUSD-100k) under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). You can edit a model locally for noncommercial purposes. When sharing the original noncommercially, credit the creator, retain the supplied notices and link to the source and license. This license does not grant permission for commercial use or public sharing of adaptations.
+
+For a specific model, ask your agent for its source and license. Check the dataset page and the notices in the downloaded package for that revision. Saving a separate layer or converting formats does not expand your rights.

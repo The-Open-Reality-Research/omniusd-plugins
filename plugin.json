@@ -1,0 +1,61 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "theomniusd",
+  "version": "1.0.0",
+  "description": "Find and preview OpenUSD models. Edit colors and material finishes by part on your computer, then inspect in Blender or convert to GLB, FBX, or OBJ.",
+  "author": {
+    "name": "TheOpenReality"
+  },
+  "repository": "https://github.com/TheOpenReality/omniusd-plugins",
+  "license": "MIT",
+  "keywords": [
+    "OpenUSD",
+    "TheOmniUSD",
+    "3D model",
+    "3D asset",
+    "Blender",
+    "3D 模型",
+    "三维模型",
+    "材质编辑"
+  ],
+  "extensions": {
+    "com.doubao": {
+      "displayName": {
+        "zh": "TheOmniUSD 100k",
+        "en": "TheOmniUSD 100k"
+      },
+      "displayDescription": {
+        "zh": "查找和预览 OpenUSD 模型，在本地按部件调整颜色和材质，用 Blender 检查结果或转换为 GLB、FBX、OBJ。",
+        "en": "Find and preview OpenUSD models. Edit colors and material finishes by part on your computer, then inspect in Blender or convert to GLB, FBX, or OBJ."
+      },
+      "mcpServers": {
+        "theomniusd": {
+          "displayName": {
+            "zh": "TheOmniUSD 100k",
+            "en": "TheOmniUSD 100k"
+          },
+          "displayDescription": {
+            "zh": "按外观和运动方式查找 OpenUSD 模型，查看缩略图并打开交互式 3D 预览。",
+            "en": "Search OpenUSD models, inspect thumbnails and open interactive 3D previews."
+          }
+        }
+      }
+    },
+    "com.openai": {
+      "interface": {
+        "displayName": "TheOmniUSD 100k",
+        "shortDescription": "Find, preview and edit OpenUSD models.",
+        "longDescription": "Find and preview OpenUSD models. Edit colors and material finishes by part on your computer, then inspect in Blender or convert to GLB, FBX, or OBJ.",
+        "developerName": "TheOpenReality",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Find a two-dial microwave and show me a 3D preview.",
+          "Compare three desk lamps with adjustable arms.",
+          "Which materials can I edit on my local USD model?"
+        ],
+        "composerIcon": "./assets/icon.jpg",
+        "logo": "./assets/icon.jpg"
+      }
+    }
+  }
+}

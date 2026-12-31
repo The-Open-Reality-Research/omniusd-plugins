@@ -1,11 +1,14 @@
 {
   "name": "theopenreality",
+  "interface": {
+    "displayName": "TheOpenReality"
+  },
   "plugins": [
     {
       "name": "theomniusd",
       "source": {
         "source": "local",
-        "path": "./plugins/theomniusd"
+        "path": "./"
       },
       "policy": {
         "installation": "AVAILABLE",

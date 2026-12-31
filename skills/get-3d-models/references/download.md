@@ -4,11 +4,15 @@ Reuse matching package information if available. Otherwise, call `search_assets`
 
 Check the result ID and, if the user saw a preview, verify that the package matches its source and revision before fetching any files. If there is no matching package, stop and tell the user that the model could not be verified. Use the same `repo` and `revision` throughout the download.
 
-`base_url` is a file URL prefix. Requesting it directly may return 404. To get the repository-relative model directory `root`, take the part of `base_url` after `/resolve/<revision>/` and remove the trailing slash. Keep the entire model directory, including metadata in its outermost folder. Do not fetch just the USD entry point or the entire dataset.
+`base_url` is a file URL prefix. Requesting it directly may return 404. Keep the entire model directory, including metadata in its outermost folder. Do not fetch just the USD entry point or the entire dataset.
 
-Use an existing CLI or SDK if it can download a specific directory recursively at the selected branch or commit. Otherwise, call the HTTP API directly using local tools. No CLI installation is required.
+## Packages with a manifest
 
-## List and download files
+When the package includes `manifest_url`, use the supplied `root` and fetch the manifest without credentials. Check its `id`, `source`, `revision`, `root` and `entrypoint` against the selected result. Stop on a mismatch. For each safe relative `files[].path`, fetch `base_url` plus the path, following HTTPS redirects. Preserve hidden paths and verify each file's `size` and `sha256` before delivery. Use the original URL for a retry if a redirect expires. Skip the dataset directory API and go to **Save and deliver files**.
+
+## Packages without a manifest
+
+Derive `root` from the part of `base_url` after `/resolve/<revision>/`, without the trailing slash. Use an existing CLI or SDK if it can download a specific directory recursively at the selected branch or commit. Otherwise, call the HTTP API directly using local tools. No CLI installation is required.
 
 For ModelScope, follow these steps.
 

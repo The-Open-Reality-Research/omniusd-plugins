@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="414" viewBox="0 0 1200 414" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">TheOmniUSD agent workflow</title>
+  <desc id="desc">Find a model and check the hinge in 3D. On request, download the original package and save the material edits as a separate USD layer.</desc>
+  <style>
+    text { text-anchor:middle; font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif }
+    .step { fill:#f4f4f5; font-size:34px; font-weight:600; letter-spacing:-.5px }
+    .mono { font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace; font-size:24px; fill:#aaaeb5 }
+    .number { font-size:23px; fill:#6cc3ff }
+    .wire { stroke:#e8e8ea; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; fill:#0c0c0d }
+    .dim { stroke:#888b90; stroke-width:1.5; fill:none }
+    .blue { stroke:#56b6ff; stroke-width:3; fill:none }
+  </style>
+  <defs>
+    <pattern id="grid" width="60" height="60" x="0" y="27" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" stroke="#252527" stroke-width="1" fill="none"/>
+    </pattern>
+    <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".8" fill="#69696d"/>
+    </pattern>
+    <linearGradient id="face" x2="0" y2="1">
+      <stop stop-color="#333439"/><stop offset="1" stop-color="#101012"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".85" y2=".85">
+      <stop stop-color="#11304c"/><stop offset="1" stop-color="#07131e"/>
+    </linearGradient>
+    <linearGradient id="metal">
+      <stop stop-color="#aaa"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#6a6a6a"/>
+    </linearGradient>
+    <path id="cross" d="M-6 0H6M0-6V6" stroke="#79797e" stroke-width="1.5"/>
+    <g id="to" fill="none" stroke="#8b8b90" stroke-width="1.7">
+      <path d="M0 0H218m-9-6 9 6-9 6"/>
+    </g>
+    <path id="layer" d="M-83 0 0-38 83 0 0 38Z"/>
+  </defs>
+  <rect width="1200" height="414" fill="#080809"/>
+  <rect width="1200" height="414" fill="url(#grid)"/>
+  <g>
+    <use xlink:href="#cross" x="60" y="27"/><use xlink:href="#cross" x="1140" y="27"/>
+    <use xlink:href="#cross" x="60" y="387"/><use xlink:href="#cross" x="1140" y="387"/>
+    <use xlink:href="#to" x="206" y="65"/><use xlink:href="#to" x="496" y="65"/><use xlink:href="#to" x="786" y="65"/>
+  </g>
+  <g>
+    <text class="mono number" x="165" y="73">01</text><text class="mono number" x="455" y="73">02</text>
+    <text class="mono number" x="745" y="73">03</text><text class="mono number" x="1035" y="73">04</text>
+  </g>
+  <g class="wire">
+    <!-- Search result with a magnifying glass -->
+    <g transform="translate(165 183)">
+      <rect x="-57" y="-60" width="125" height="84" rx="7" stroke="#626267"/>
+      <rect x="-66" y="-49" width="125" height="84" rx="7" stroke="#aaaab0"/>
+      <rect x="-75" y="-38" width="125" height="84" rx="7" fill="url(#face)"/>
+      <path d="M-75-14H50" class="dim"/>
+      <path d="M-62-26h1m8 0h1m8 0h1" stroke-width="4"/>
+      <path d="M-59 3h45m-45 13h26m-26 13h32" stroke="#cacacd"/>
+      <path d="m51 38 25 25" stroke="#56b6ff" stroke-width="9"/>
+      <circle cx="30" cy="17" r="31" fill="url(#glass)" stroke="#56b6ff" stroke-width="4"/>
+      <path d="M14 11a17 17 0 0 1 16-11" class="blue"/>
+    </g>
+    <!-- Left-hinged door, turntable and two dials -->
+    <g transform="translate(455 181)">
+      <path d="M-54-46-13-69 105-55 65-31Z" fill="#232326"/>
+      <path d="M65-31 105-55V36L65 60Z" fill="#101013"/>
+      <path d="m-15-53 12-7m-3 8 12-7m-3 8 12-7m-3 8 12-7m-3 8 12-7M75-17l20-12M75-9l20-12M75-1l20-12" class="dim"/>
+      <g transform="matrix(1 .125 0 1 -54 -46)">
+        <rect width="119" height="91" rx="3" fill="url(#face)"/>
+        <rect x="6" y="7" width="78" height="76" rx="3" fill="#070708"/>
+        <path d="M7 22 30 8m2 0v44L7 67m25-15h51M90 1v89" class="dim"/>
+        <ellipse cx="46" cy="66" rx="31" ry="10" stroke="#b2b4b9" stroke-width="1.5" fill="#19191c"/>
+        <path d="M15 66v4a31 10 0 0 0 62 0v-4" class="dim"/>
+        <circle cx="102" cy="29" r="9.5" fill="url(#metal)"/>
+        <circle cx="102" cy="62" r="9.5" fill="url(#metal)"/>
+      </g>
+      <path d="M-54-45-102-18V72L-54 44Z" fill="#101012"/>
+      <path d="M-63-30-94-12V56L-63 38Z" fill="url(#mesh)" stroke="#bbb" stroke-width="1.4"/>
+      <path d="M-102-1h-7v56h7" fill="none" stroke-width="3.5"/>
+      <path d="M-54-39v11m0 57v11" stroke="#bfbfbf" stroke-width="4"/>
+    </g>
+    <!-- Download the selected package -->
+    <g transform="translate(745 183)">
+      <path d="M-74 52V-31Q-74-38-67-38H-28L-14-24H56Q63-24 63-17V51Z" fill="#232326"/>
+      <rect x="-61" y="-16" width="112" height="65" rx="4" stroke="#86868a"/>
+      <path d="M-74 51-59 3Q-58-2-51-2H73Q80-2 78 5L64 51Q62 57 55 57H-69Q-76 57-74 51Z" fill="url(#face)"/>
+      <path d="M-51 37h29m-33 8h19" class="dim"/>
+      <path d="M9-68V24m-18-18L9 24 27 6" stroke="#070707" fill="none" stroke-width="10"/>
+      <path d="M9-68V24m-18-18L9 24 27 6" class="blue" style="stroke-width:4"/>
+    </g>
+    <!-- Independent material layer over the source model -->
+    <g transform="translate(1035 184)">
+      <use xlink:href="#layer" y="30" fill="#131316"/>
+      <use xlink:href="#layer" y="1" fill="url(#face)" stroke="#bdbdc1"/>
+      <use xlink:href="#layer" y="-29" fill="url(#glass)" stroke="#56b6ff" stroke-width="2.5"/>
+      <g transform="matrix(1 .46 -1 .46 0 -29)" stroke-width="1.4">
+        <circle cx="-22" r="12" fill="#0d0d10" stroke="#8b959d"/>
+        <circle cx="0" r="12" fill="url(#metal)"/>
+        <circle cx="22" r="12" fill="#121c26" stroke="#7aaacd"/>
+      </g>
+    </g>
+  </g>
+  <g class="step">
+    <text x="165" y="308">Search</text><text x="455" y="308">Preview</text>
+    <text x="745" y="308">Download</text><text x="1035" y="308">Edit materials</text>
+  </g>
+  <g>
+    <text x="165" y="350" class="mono">search_assets</text><text x="455" y="350" class="mono">preview_asset</text>
+    <text x="745" y="350" class="mono">.usdc</text><text x="1035" y="350" class="mono">.usda</text>
+  </g>
+</svg>

@@ -4,12 +4,14 @@
     "name": "TheOpenReality"
   },
   "metadata": {
+    "version": "1.0.0",
     "description": "OpenUSD tools from TheOpenReality."
   },
   "plugins": [
     {
       "name": "theomniusd",
-      "source": "./plugins/theomniusd"
+      "source": "./",
+      "description": "Find, preview and edit OpenUSD models."
     }
   ]
 }

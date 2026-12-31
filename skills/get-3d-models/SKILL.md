@@ -1,20 +1,34 @@
 ---
 name: get-3d-models
 description: Find, compare, preview, download, and edit existing 3D models and scene props. Recolor individual OpenUSD parts, adjust metallic and roughness values, and inspect edits in Blender. Search by object type, appearance, or how parts should move. Use local tools to convert selected models to GLB, glTF, FBX, OBJ, STL, USDZ, or another requested format.
+metadata:
+  display_name: 查找和编辑 3D 模型
+  display_description: 按外观或运动方式搜索 OpenUSD 模型，预览活动部件，并按需下载、修改材质或转换格式。
 ---
 
 ## Identify the model and output format
 
-Search TheOmniUSD 100k using its MCP tools. Reply in the user's language. Each package contains OpenUSD source files, typically with a `.usdc` entry point. Other formats require local conversion. If the user asks for a wooden chair with armrests in GLB format, search for `带扶手的木椅` and keep GLB as the requested output format. Do not describe a convertible model as a native GLB asset.
+Use TheOmniUSD’s MCP tools, which the client may prefix with a server name. Reply in the user's language. Each package contains OpenUSD source files, typically with a `.usdc` entry point. Other formats require local conversion. Keep GLB, FBX and other requested output formats out of the search query. Do not describe a convertible model as a native GLB asset.
 
 - For changes to an existing 3D model, follow [local material editing](references/edit.md) first, including when the user asks for a download, edit, and conversion together. Reuse the most recent edited file for follow-ups. Treat requests for a concept image as image-only. If the intended target is ambiguous, clarify whether to change the model or mock up a preview.
 - For browsing and comparisons, show matches with `preview_asset`. If the user requests a different format, explain the conversion and any limitations relevant to their intended use. Specifying a format, selecting a model, or asking for a link does not authorize a download. Do not create directories, fetch packages, or install tools while browsing.
 - For an explicit request to download or export a selected model locally, follow the delivery steps below. If the source files are already available locally, go straight to the [conversion guide](references/convert.md) without searching or downloading again.
 - If the user only asks how to convert a model, explain the steps. If they require a native file or rule out conversion, explain which source format is available.
 
+## Clients without an MCP integration
+
+If your client lacks MCP support but permits shell commands and HTTPS, use the included Node.js 22+ helper. Resolve `SKILL_DIR` to the directory containing this file. It uses the plugin’s MCP configuration. For a standalone skill, copy the standard plugin’s `mcp.json` next to `SKILL.md` before using the helper. Respect the client's tool permissions and network settings. If a connection is disabled or denied, report the problem instead of switching transports.
+
+```sh
+node "$SKILL_DIR/scripts/omniusd.mjs" search '双旋钮微波炉 | microwave with two dials'
+node "$SKILL_DIR/scripts/omniusd.mjs" preview en "$ID"
+```
+
+Use `search` for `search_assets`, including a single exact ID for package details. For `preview_asset`, pass `preview zh` or `preview en` followed by the selected IDs as separate arguments. Both commands print JSON. For `get_asset`, pipe `thumbnail "$ID"` into an available PNG viewer. Never print binary data to the chat. Pass user input as a single argument without evaluating it as shell code. The helper does not save models.
+
 ## Find and shortlist models
 
-- Use `search_assets`. Write natural-language queries in concise Chinese, even when the user asks in another language. Describe the object and its key visual, structural, and motion requirements. Keep necessary technical terms, model numbers, and abbreviations, as in `可调角度的 LED 台灯`. Do not append English translations of Chinese object names.
+- For natural-language searches, call `search_assets` once with two short descriptions separated by `|`, as in `可调角度的 LED 台灯 | adjustable LED desk lamp`. Include the same key visual, structural and motion requirements in both Chinese and English. Keep model numbers and technical terms. For exact lookups, pass only the unchanged model ID, QID or `asset_name`.
 - If the results are poor, try synonyms or rephrase the query while preserving the user's key requirements. A QID can cover several designs. Use the exact result ID for details and previews.
 - Show a few relevant options and explain their differences. If none meets a requirement, say which requirement remains unmet. Never invent URLs or silently substitute a different model.
 

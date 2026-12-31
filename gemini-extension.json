@@ -1,14 +1,10 @@
 {
   "name": "theomniusd",
-  "version": "2.1.0",
+  "version": "1.0.0",
   "description": "Find and preview OpenUSD models. Edit colors and material finishes by part on your computer, then inspect in Blender or convert to GLB, FBX, or OBJ.",
-  "author": {
-    "name": "TheOpenReality"
-  },
   "mcpServers": {
     "theomniusd": {
-      "type": "http",
-      "url": "https://omniusd.theopenreality.com/mcp"
+      "httpUrl": "https://omniusd.theopenreality.com/mcp"
     }
   }
 }
