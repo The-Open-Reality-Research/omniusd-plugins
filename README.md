@@ -19,6 +19,8 @@
 
 ## Quick start
 
+Send this prompt to your AI agent to install the plugin.
+
 ```text
 Follow https://omniusd.theopenreality.com/get-started.md to install TheOmniUSD for this client and verify the skill and MCP tools.
 ```

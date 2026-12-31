@@ -19,6 +19,8 @@
 
 ## 快速开始
 
+把下面这段话发给你的 AI Agent，让它帮你安装插件。
+
 ```text
 请按 https://omniusd.theopenreality.com/get-started.md 为当前客户端安装 TheOmniUSD，并验证技能和 MCP 工具。
 ```
